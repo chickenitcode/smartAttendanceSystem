@@ -457,10 +457,6 @@ CMakeFiles/SmartAttendance.dir/src/MainWindow.cpp.obj: \
  C:/msys64/ucrt64/include/qt6/QtSql/qtsql-config.h \
  C:/msys64/ucrt64/include/qt6/QtSql/qtsqlexports.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qmetaobject.h \
- C:/msys64/ucrt64/include/qt6/QtCore/QDateTime \
- C:/msys64/ucrt64/include/qt6/QtCore/qdatetime.h \
- C:/msys64/ucrt64/include/qt6/QtCore/qcalendar.h \
- C:/msys64/ucrt64/include/qt6/QtCore/qlocale.h \
  C:/msys64/ucrt64/include/qt6/QtCore/QDebug \
  C:/msys64/ucrt64/include/qt6/QtCore/qdebug.h \
  C:/msys64/ucrt64/include/qt6/QtWidgets/QHBoxLayout \
@@ -492,6 +488,7 @@ CMakeFiles/SmartAttendance.dir/src/MainWindow.cpp.obj: \
  C:/msys64/ucrt64/include/qt6/QtCore/qitemselectionmodel.h \
  C:/msys64/ucrt64/include/qt6/QtWidgets/qabstractitemdelegate.h \
  C:/msys64/ucrt64/include/qt6/QtWidgets/qstyleoption.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/qlocale.h \
  C:/msys64/ucrt64/include/qt6/QtWidgets/qabstractspinbox.h \
  C:/msys64/ucrt64/include/qt6/QtGui/qvalidator.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qregularexpression.h \

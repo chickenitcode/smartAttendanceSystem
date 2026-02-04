@@ -2,7 +2,6 @@
 
 #include "DatabaseManager.h"
 
-#include <QDateTime>
 #include <QDebug>
 #include <QHBoxLayout>
 #include <QImage>
@@ -25,9 +24,9 @@ QImage matToQImage(const cv::Mat& mat)
 
     QImage image(mat.data, mat.cols, mat.rows, static_cast<int>(mat.step),
                  QImage::Format_RGB888);
-    return image.copy(); // Detach from cv::Mat storage
+    return image.copy();
 }
-} // namespace
+}
 
 MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
@@ -37,8 +36,6 @@ MainWindow::MainWindow(QWidget* parent)
     setupCamera();
 
     m_timer = new QTimer(this);
-    // Qt Signals & Slots: the timer emits timeout() every interval,
-    // and this connects it to updateFrame() to refresh the UI.
     connect(m_timer, &QTimer::timeout, this, &MainWindow::updateFrame);
     m_timer->start(30);
 }
@@ -69,8 +66,6 @@ void MainWindow::setupUi()
     m_tableView->setEditTriggers(QAbstractItemView::NoEditTriggers);
 
     m_checkInButton = new QPushButton("Check-in", this);
-    // Qt Signals & Slots: the button emits clicked(),
-    // and this connects it to onCheckInClicked() to log attendance.
     connect(m_checkInButton, &QPushButton::clicked, this, &MainWindow::onCheckInClicked);
 
     rightLayout->addWidget(m_tableView);

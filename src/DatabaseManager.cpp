@@ -28,8 +28,7 @@ DatabaseManager::~DatabaseManager()
 bool DatabaseManager::initialize()
 {
     if (!QSqlDatabase::isDriverAvailable("QSQLITE")) {
-        m_lastError = "SQLite driver not available. Drivers: " + QSqlDatabase::drivers().join(", ");
-        qWarning() << m_lastError;
+        qWarning() << "SQLite driver not available. Drivers:" << QSqlDatabase::drivers();
         return false;
     }
 
@@ -48,15 +47,11 @@ bool DatabaseManager::initialize()
     }
 
     if (!m_db.open()) {
-        m_lastError = "Failed to open database: " + m_db.lastError().text();
-        qWarning() << m_lastError;
+        qWarning() << "Failed to open database:" << m_db.lastError().text();
         return false;
     }
 
     if (!createTables()) {
-        if (m_lastError.isEmpty()) {
-            m_lastError = "Failed to create tables.";
-        }
         return false;
     }
 
@@ -67,7 +62,6 @@ bool DatabaseManager::initialize()
 bool DatabaseManager::createTables()
 {
     if (!m_db.isOpen()) {
-        m_lastError = "Database is not open.";
         return false;
     }
     QSqlQuery query(m_db);
@@ -77,7 +71,7 @@ bool DatabaseManager::createTables()
         "id INTEGER PRIMARY KEY, "
         "name TEXT NOT NULL)";
     if (!query.exec(employeesSql)) {
-        m_lastError = query.lastError().text();
+        qWarning() << "Failed to create employees table:" << query.lastError().text();
         return false;
     }
 
@@ -88,7 +82,7 @@ bool DatabaseManager::createTables()
         "timestamp DATETIME NOT NULL, "
         "FOREIGN KEY(employee_id) REFERENCES employees(id))";
     if (!query.exec(attendanceSql)) {
-        m_lastError = query.lastError().text();
+        qWarning() << "Failed to create attendance table:" << query.lastError().text();
         return false;
     }
 
@@ -102,7 +96,7 @@ void DatabaseManager::seedEmployees()
     }
     QSqlQuery checkQuery(m_db);
     if (!checkQuery.exec("SELECT COUNT(*) FROM employees")) {
-        m_lastError = checkQuery.lastError().text();
+        qWarning() << "Failed to query employees:" << checkQuery.lastError().text();
         return;
     }
 
@@ -115,7 +109,7 @@ void DatabaseManager::seedEmployees()
     insertQuery.bindValue(":id", 1);
     insertQuery.bindValue(":name", "Employee 1");
     if (!insertQuery.exec()) {
-        m_lastError = insertQuery.lastError().text();
+        qWarning() << "Failed to seed employee:" << insertQuery.lastError().text();
     }
 }
 
@@ -140,9 +134,4 @@ bool DatabaseManager::isOpen() const
 QSqlDatabase DatabaseManager::database() const
 {
     return m_db;
-}
-
-QString DatabaseManager::lastError() const
-{
-    return m_lastError;
 }
