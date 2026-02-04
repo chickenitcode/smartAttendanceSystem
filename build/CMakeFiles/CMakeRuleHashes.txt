@@ -1,0 +1,3 @@
+# Hashes of file build rules.
+22580ea14c8fb35395bfbb43bf1955d1 CMakeFiles/SmartAttendance_autogen
+6996660f201a5d031bb27e58ac143ffc SmartAttendance_autogen/timestamp

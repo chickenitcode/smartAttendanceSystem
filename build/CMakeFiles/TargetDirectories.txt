@@ -1,0 +1,5 @@
+C:/Users/ADMIN/OneDrive - VNU-HCMUS/Documents/university/TheFourYear/SmartAttendance/build/CMakeFiles/SmartAttendance.dir
+C:/Users/ADMIN/OneDrive - VNU-HCMUS/Documents/university/TheFourYear/SmartAttendance/build/CMakeFiles/edit_cache.dir
+C:/Users/ADMIN/OneDrive - VNU-HCMUS/Documents/university/TheFourYear/SmartAttendance/build/CMakeFiles/rebuild_cache.dir
+C:/Users/ADMIN/OneDrive - VNU-HCMUS/Documents/university/TheFourYear/SmartAttendance/build/CMakeFiles/SmartAttendance_autogen_timestamp_deps.dir
+C:/Users/ADMIN/OneDrive - VNU-HCMUS/Documents/university/TheFourYear/SmartAttendance/build/CMakeFiles/SmartAttendance_autogen.dir
