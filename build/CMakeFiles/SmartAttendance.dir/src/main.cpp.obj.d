@@ -463,4 +463,12 @@ CMakeFiles/SmartAttendance.dir/src/main.cpp.obj: \
  C:/msys64/ucrt64/include/qt6/QtGui/qguiapplication.h \
  C:/msys64/ucrt64/include/qt6/QtGui/qinputmethod.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qlocale.h \
- C:/msys64/ucrt64/include/qt6/QtGui/qguiapplication_platform.h
+ C:/msys64/ucrt64/include/qt6/QtGui/qguiapplication_platform.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/QCoreApplication \
+ C:/msys64/ucrt64/include/qt6/QtCore/qcoreapplication.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/QLibraryInfo \
+ C:/msys64/ucrt64/include/qt6/QtCore/qlibraryinfo.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/qdatetime.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/qcalendar.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/qversionnumber.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/qtyperevision.h

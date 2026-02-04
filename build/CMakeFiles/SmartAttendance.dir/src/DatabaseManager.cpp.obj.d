@@ -352,6 +352,8 @@ CMakeFiles/SmartAttendance.dir/src/DatabaseManager.cpp.obj: \
  C:/msys64/ucrt64/include/qt6/QtCore/qdatetime.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qcalendar.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qlocale.h \
+ C:/msys64/ucrt64/include/qt6/QtCore/QDebug \
+ C:/msys64/ucrt64/include/qt6/QtCore/qdebug.h \
  C:/msys64/ucrt64/include/qt6/QtCore/QDir \
  C:/msys64/ucrt64/include/qt6/QtCore/qdir.h \
  C:/msys64/ucrt64/include/qt6/QtCore/qdirlisting.h \

@@ -1,6 +1,7 @@
 #include "DatabaseManager.h"
 
 #include <QDateTime>
+#include <QDebug>
 #include <QDir>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -27,6 +28,8 @@ DatabaseManager::~DatabaseManager()
 bool DatabaseManager::initialize()
 {
     if (!QSqlDatabase::isDriverAvailable("QSQLITE")) {
+        m_lastError = "SQLite driver not available. Drivers: " + QSqlDatabase::drivers().join(", ");
+        qWarning() << m_lastError;
         return false;
     }
 
@@ -45,10 +48,15 @@ bool DatabaseManager::initialize()
     }
 
     if (!m_db.open()) {
+        m_lastError = "Failed to open database: " + m_db.lastError().text();
+        qWarning() << m_lastError;
         return false;
     }
 
     if (!createTables()) {
+        if (m_lastError.isEmpty()) {
+            m_lastError = "Failed to create tables.";
+        }
         return false;
     }
 
@@ -58,6 +66,10 @@ bool DatabaseManager::initialize()
 
 bool DatabaseManager::createTables()
 {
+    if (!m_db.isOpen()) {
+        m_lastError = "Database is not open.";
+        return false;
+    }
     QSqlQuery query(m_db);
 
     const char* employeesSql =
@@ -65,6 +77,7 @@ bool DatabaseManager::createTables()
         "id INTEGER PRIMARY KEY, "
         "name TEXT NOT NULL)";
     if (!query.exec(employeesSql)) {
+        m_lastError = query.lastError().text();
         return false;
     }
 
@@ -75,6 +88,7 @@ bool DatabaseManager::createTables()
         "timestamp DATETIME NOT NULL, "
         "FOREIGN KEY(employee_id) REFERENCES employees(id))";
     if (!query.exec(attendanceSql)) {
+        m_lastError = query.lastError().text();
         return false;
     }
 
@@ -83,8 +97,12 @@ bool DatabaseManager::createTables()
 
 void DatabaseManager::seedEmployees()
 {
+    if (!m_db.isOpen()) {
+        return;
+    }
     QSqlQuery checkQuery(m_db);
     if (!checkQuery.exec("SELECT COUNT(*) FROM employees")) {
+        m_lastError = checkQuery.lastError().text();
         return;
     }
 
@@ -96,15 +114,35 @@ void DatabaseManager::seedEmployees()
     insertQuery.prepare("INSERT INTO employees (id, name) VALUES (:id, :name)");
     insertQuery.bindValue(":id", 1);
     insertQuery.bindValue(":name", "Employee 1");
-    insertQuery.exec();
+    if (!insertQuery.exec()) {
+        m_lastError = insertQuery.lastError().text();
+    }
 }
 
 void DatabaseManager::logCheckIn(int employeeId)
 {
+    if (!m_db.isOpen()) {
+        return;
+    }
     QSqlQuery query(m_db);
     query.prepare("INSERT INTO attendance (employee_id, timestamp) "
                   "VALUES (:employee_id, :timestamp)");
     query.bindValue(":employee_id", employeeId);
     query.bindValue(":timestamp", QDateTime::currentDateTime());
     query.exec();
+}
+
+bool DatabaseManager::isOpen() const
+{
+    return m_db.isOpen();
+}
+
+QSqlDatabase DatabaseManager::database() const
+{
+    return m_db;
+}
+
+QString DatabaseManager::lastError() const
+{
+    return m_lastError;
 }

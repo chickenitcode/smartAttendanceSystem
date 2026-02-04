@@ -9,6 +9,9 @@ public:
 
     bool initialize();
     void logCheckIn(int employeeId);
+    bool isOpen() const;
+    QSqlDatabase database() const;
+    QString lastError() const;
 
 private:
     DatabaseManager();
@@ -20,4 +23,5 @@ private:
     void seedEmployees();
 
     QSqlDatabase m_db;
+    QString m_lastError;
 };

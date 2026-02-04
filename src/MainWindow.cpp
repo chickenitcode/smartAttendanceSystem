@@ -88,7 +88,8 @@ void MainWindow::setupUi()
 void MainWindow::setupDatabase()
 {
     if (!DatabaseManager::instance().initialize()) {
-        m_videoLabel->setText("Database not available (SQLite driver missing?)");
+        m_videoLabel->setText("Database not available. See logs for details.");
+        return;
     }
 
     m_attendanceModel = new QSqlQueryModel(this);
@@ -110,7 +111,7 @@ void MainWindow::setupCamera()
 
 void MainWindow::refreshAttendance()
 {
-    if (!m_attendanceModel) {
+    if (!m_attendanceModel || !DatabaseManager::instance().isOpen()) {
         return;
     }
 
@@ -119,7 +120,7 @@ void MainWindow::refreshAttendance()
         "FROM attendance "
         "LEFT JOIN employees ON employees.id = attendance.employee_id "
         "ORDER BY attendance.timestamp DESC";
-    m_attendanceModel->setQuery(queryText);
+    m_attendanceModel->setQuery(queryText, DatabaseManager::instance().database());
 }
 
 void MainWindow::updateFrame()
@@ -158,6 +159,9 @@ void MainWindow::updateFrame()
 
 void MainWindow::onCheckInClicked()
 {
+    if (!DatabaseManager::instance().isOpen()) {
+        return;
+    }
     DatabaseManager::instance().logCheckIn(m_dummyEmployeeId);
     refreshAttendance();
 }
